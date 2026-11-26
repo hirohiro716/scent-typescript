@@ -206,14 +206,16 @@ export class WhereSet {
      * @returns 
      */
     public findWhere(column: Column | string): Where | null {
-        let physicalName: string;
+        let physicalName: string = "";
+        let fullPhysicalName: string = "";
         if (column instanceof Column) {
             physicalName = column.physicalName;
+            fullPhysicalName = column.fullPhysicalName;
         } else {
             physicalName = column;
         }
         for (const where of this._wheres) {
-            if (where.column === physicalName) {
+            if (where.column === physicalName || where.column === fullPhysicalName) {
                 return where;
             }
         }

@@ -158,15 +158,17 @@ export class WhereSet {
      * @returns
      */
     findWhere(column) {
-        let physicalName;
+        let physicalName = "";
+        let fullPhysicalName = "";
         if (column instanceof Column) {
             physicalName = column.physicalName;
+            fullPhysicalName = column.fullPhysicalName;
         }
         else {
             physicalName = column;
         }
         for (const where of this._wheres) {
-            if (where.column === physicalName) {
+            if (where.column === physicalName || where.column === fullPhysicalName) {
                 return where;
             }
         }
