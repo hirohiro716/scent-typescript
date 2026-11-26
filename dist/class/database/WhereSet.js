@@ -295,7 +295,7 @@ export class Where {
      */
     constructor(column, comparison, values, isNegate) {
         if (column instanceof Column) {
-            this.column = column.physicalName;
+            this.column = column.fullPhysicalName;
         }
         else {
             this.column = column;

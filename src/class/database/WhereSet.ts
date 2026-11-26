@@ -347,7 +347,7 @@ export class Where {
      */
     public constructor(column: Column | string, comparison: Comparison, values: null | boolean | boolean[] | string | string[] | number | number[] | Date | Date[] | Datetime | Datetime[], isNegate?: boolean) {
         if (column instanceof Column) {
-            this.column = column.physicalName;
+            this.column = column.fullPhysicalName;
         } else {
             this.column = column;
         }
