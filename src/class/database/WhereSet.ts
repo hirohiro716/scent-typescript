@@ -341,7 +341,11 @@ export class WhereSet {
      * @returns 
      */
     public clone(): WhereSet {
-        return new WhereSet(this.toObject());
+        const whereSet = new WhereSet(this.toObject());
+        if (typeof this.whitelistColumns !== "undefined") {
+            whereSet.whitelistColumns = [...this.whitelistColumns];
+        }
+        return whereSet;
     }
 
     /**

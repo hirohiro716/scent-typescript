@@ -291,7 +291,11 @@ export class WhereSet {
      * @returns
      */
     clone() {
-        return new WhereSet(this.toObject());
+        const whereSet = new WhereSet(this.toObject());
+        if (typeof this.whitelistColumns !== "undefined") {
+            whereSet.whitelistColumns = [...this.whitelistColumns];
+        }
+        return whereSet;
     }
     /**
      * 指定された複数のWhereSetインスタンスをオブジェクトの配列に変換する。
