@@ -17,6 +17,7 @@ export class WhereSet {
      * @deprecated
      */
     constructor(source) {
+        this._whitelistColumns = undefined;
         this._wheres = [];
         if (typeof source !== "undefined" && source.length > 0) {
             for (const where of source) {
@@ -175,6 +176,31 @@ export class WhereSet {
         return null;
     }
     /**
+     * 検索カラムのホワイトリスト。設定しない場合はすべてのカラムを許可する。
+     */
+    get whitelistColumns() {
+        return this._whitelistColumns;
+    }
+    set whitelistColumns(columns) {
+        if (typeof columns === "undefined") {
+            this._whitelistColumns = columns;
+        }
+        else {
+            const whitelistColumns = [];
+            for (const column of columns) {
+                const physicalName = new StringObject();
+                if (column instanceof Column) {
+                    physicalName.append(column.fullPhysicalName);
+                }
+                else {
+                    physicalName.append(column);
+                }
+                whitelistColumns.push(physicalName.toString());
+            }
+            this._whitelistColumns = whitelistColumns;
+        }
+    }
+    /**
      * WHERE句で使用できるプレースホルダを作成する。
      *
      * @returns
@@ -184,6 +210,9 @@ export class WhereSet {
         for (const where of this._wheres) {
             if (result.length() > 0) {
                 result.append(" AND ");
+            }
+            if (typeof this._whitelistColumns !== "undefined" && this._whitelistColumns.includes(where.column) === false) {
+                throw new UnallowedColumnSpecificationError(where.column);
             }
             result.append(where.buildPlaceholderClause());
         }
@@ -371,5 +400,18 @@ export class Where {
     clone() {
         const values = this.values;
         return new Where(this.column, this.comparison, values, this.isNegate);
+    }
+}
+/**
+ * 許可されていないカラム指定で発生したエラーのクラス。
+ */
+export class UnallowedColumnSpecificationError extends Error {
+    /**
+     * コンストラクタ。原因となったカラムを指定する。
+     *
+     * @param causeColumn
+     */
+    constructor(causeColumn) {
+        super(StringObject.join(["An unallowed column was specified: ", causeColumn]).toString());
     }
 }

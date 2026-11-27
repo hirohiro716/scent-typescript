@@ -108,6 +108,12 @@ export declare class WhereSet {
      * @returns
      */
     findWhere(column: Column | string): Where | null;
+    private _whitelistColumns;
+    /**
+     * 検索カラムのホワイトリスト。設定しない場合はすべてのカラムを許可する。
+     */
+    get whitelistColumns(): string[] | undefined;
+    set whitelistColumns(columns: (Column | string)[] | undefined);
     /**
      * WHERE句で使用できるプレースホルダを作成する。
      *
@@ -200,4 +206,15 @@ export declare class Where {
      * @returns
      */
     clone(): Where;
+}
+/**
+ * 許可されていないカラム指定で発生したエラーのクラス。
+ */
+export declare class UnallowedColumnSpecificationError extends Error {
+    /**
+     * コンストラクタ。原因となったカラムを指定する。
+     *
+     * @param causeColumn
+     */
+    constructor(causeColumn: string);
 }

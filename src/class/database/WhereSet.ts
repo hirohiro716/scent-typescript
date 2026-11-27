@@ -222,6 +222,33 @@ export class WhereSet {
         return null;
     }
 
+    private _whitelistColumns: string[] | undefined = undefined;
+
+    /**
+     * 検索カラムのホワイトリスト。設定しない場合はすべてのカラムを許可する。
+     */
+    public get whitelistColumns(): string[] | undefined {
+        return this._whitelistColumns;
+    }
+
+    public set whitelistColumns(columns: (Column | string)[] | undefined) {
+        if (typeof columns === "undefined") {
+            this._whitelistColumns = columns;
+        } else {
+            const whitelistColumns: string[] = [];
+            for (const column of columns) {
+                const physicalName = new StringObject();
+                if (column instanceof Column) {
+                    physicalName.append(column.fullPhysicalName);
+                } else {
+                    physicalName.append(column);
+                }
+                whitelistColumns.push(physicalName.toString());
+            }
+            this._whitelistColumns = whitelistColumns;
+        }
+    }
+
     /**
      * WHERE句で使用できるプレースホルダを作成する。
      * 
@@ -232,6 +259,9 @@ export class WhereSet {
         for (const where of this._wheres) {
             if (result.length() > 0) {
                 result.append(" AND ");
+            }
+            if (typeof this._whitelistColumns !== "undefined" && this._whitelistColumns.includes(where.column) === false) {
+                throw new UnallowedColumnSpecificationError(where.column);
             }
             result.append(where.buildPlaceholderClause());
         }
@@ -443,5 +473,20 @@ export class Where {
     public clone(): Where {
         const values: any[] = this.values;
         return new Where(this.column, this.comparison, values, this.isNegate);
+    }
+}
+
+/**
+ * 許可されていないカラム指定で発生したエラーのクラス。
+ */
+export class UnallowedColumnSpecificationError extends Error {
+
+    /**
+     * コンストラクタ。原因となったカラムを指定する。
+     * 
+     * @param causeColumn
+     */
+    public constructor(causeColumn: string) {
+        super(StringObject.join(["An unallowed column was specified: ", causeColumn]).toString());
     }
 }
