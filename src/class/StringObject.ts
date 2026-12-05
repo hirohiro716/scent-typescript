@@ -371,18 +371,20 @@ export default class StringObject {
         const result = new StringObject();
         let isCommenting = false;
         for (let index = 0; index < html.length; index++) {
-            const comment5 = html.substring(index, index + 5);
-            if (comment5 === "<!-->") {
-                index += 4;
-                continue;
-            }
-            const comment6 = html.substring(index, index + 6);
-            if (comment6 === "<!--->") {
-                index += 5;
-                continue;
+            if (isCommenting === false) {
+                const comment5 = html.substring(index, index + 5);
+                if (comment5 === "<!-->") {
+                    index += 4;
+                    continue;
+                }
+                const comment6 = html.substring(index, index + 6);
+                if (comment6 === "<!--->") {
+                    index += 5;
+                    continue;
+                }
             }
             const prefix = html.substring(index, index + 4);
-            if (prefix === "<!--") {
+            if (prefix === "<!--" && isCommenting === false) {
                 isCommenting = true;
                 index += 3;
                 continue;
