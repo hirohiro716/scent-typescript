@@ -170,6 +170,12 @@ export default class StringObject {
      */
     paddingRight(length: number, addition: any): StringObject;
     /**
+     * HTMLのコメントを取り除く。
+     *
+     * @returns このインスタンス。
+     */
+    removeCommentForHTML(): StringObject;
+    /**
      * 文字数を取得する。
      *
      * @returns

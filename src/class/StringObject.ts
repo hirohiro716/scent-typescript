@@ -362,6 +362,54 @@ export default class StringObject {
     }
 
     /**
+     * HTMLのコメントを取り除く。
+     * 
+     * @returns このインスタンス。
+     */
+    public removeCommentForHTML(): StringObject {
+        const html = this.toString();
+        const result = new StringObject();
+        let isCommenting = false;
+        for (let index = 0; index < html.length; index++) {
+            const comment5 = html.substring(index, index + 5);
+            if (comment5 === "<!-->") {
+                index += 4;
+                continue;
+            }
+            const comment6 = html.substring(index, index + 6);
+            if (comment6 === "<!--->") {
+                index += 5;
+                continue;
+            }
+            const prefix = html.substring(index, index + 4);
+            if (prefix === "<!--") {
+                isCommenting = true;
+                index += 3;
+                continue;
+            }
+            const suffix = html.substring(index, index + 3);
+            if (suffix === "-->" && isCommenting) {
+                isCommenting = false;
+                index += 2;
+                continue;
+            }
+            if (isCommenting === false) {
+                const one = html.substring(index, index + 1);
+                switch (one) {
+                    case "\n":
+                    case "\r":
+                    case "\t":
+                        continue;
+                    default:
+                        result.append(html.substring(index, index + 1));
+                        break;
+                }
+            }
+        }
+        return this.set(result);
+    }
+
+    /**
      * 文字数を取得する。
      * 
      * @returns 
