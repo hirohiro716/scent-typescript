@@ -25,6 +25,7 @@ export declare const Comparisons: {
     between: Comparison;
     similarTo: Comparison;
     regexp: Comparison;
+    glob: Comparison;
     /**
      * 指定された物理名に一致する定数を返す。見つからなかった場合はnullを返す。
      *

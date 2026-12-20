@@ -25,6 +25,7 @@ export const Comparisons = {
     between: new Comparison("BETWEEN", "between"),
     similarTo: new Comparison("SIMILAR TO", "similarTo"),
     regexp: new Comparison("REGEXP", "regexp"),
+    glob: new Comparison("GLOB", "glob"),
     /**
      * 指定された物理名に一致する定数を返す。見つからなかった場合はnullを返す。
      *
