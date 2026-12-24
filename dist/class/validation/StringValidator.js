@@ -172,7 +172,7 @@ export class StringValidator {
             case Method.maximumValue:
                 message.append("は最大で「");
                 message.append(this.scheduledMethods.get(method));
-                message.append("まで入力することができます。");
+                message.append("」まで入力することができます。");
                 break;
             case Method.minimumValue:
                 message.append("は「");
